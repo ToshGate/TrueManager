@@ -1,0 +1,20 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+captures/
+
+# Chaves de assinatura e segredos: nunca no repositório
+keystore.properties
+*.jks
+*.keystore
+*.p12
+key store
+key_store
+
+# Artefactos e registos
+*.apk
+*.aab
+*.log

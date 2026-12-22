@@ -1,0 +1,27 @@
+# Changelog
+
+Todas as alterações relevantes da TrueManager.
+
+## [1.13] - 2026-12-20
+### Adicionado
+- **Explorador de ficheiros** (Dados → Ficheiros): navegar em `/mnt/<pool>`, pesquisar, ver detalhes, ver texto e imagens, descarregar, enviar, criar pastas, mudar o dono, e apagar, mudar o nome, mover e copiar através de uma tarefa agendada temporária como root.
+- **Snapshots de segurança** (`<dataset>@truemanager-AAAAMMDD-HHMMSS`) antes de apagar, mover, mudar o nome ou substituir, com a opção marcada por omissão.
+- **Limpeza automática no NAS**: tarefa agendada nativa do TrueNAS que apaga só esses snapshots ao fim de N dias (30 por omissão), sem depender da app. Deteta alterações à tarefa e permite repor o comando original.
+- **Histórico de ações** (Sistema): todas as ações destrutivas ficam registadas só no telemóvel, com os passos e o resultado; nunca é apagado automaticamente. Filtrar, pesquisar, partilhar, guardar e limpar.
+### Alterado
+- O ícone da secção Datasets passou a ser o de base de dados.
+
+## [1.0 – 1.12] - 2026-12
+Primeiras versões com o nome TrueManager (sucessora da NAS Lite, com outro package).
+### Adicionado
+- Login rápido com impressão digital ao abrir a app; nome da ligação pedido só depois do 2FA e editável mais tarde.
+- Registos dos contentores das apps em todas as versões suportadas.
+- Apps: ordenar o separador "A correr" por nome ou updates primeiro; editar a configuração; apagar com opção de remover imagens, ix-volumes e o dataset exclusivo da app (com verificação de exclusividade e libertação de holds ZFS).
+- Gestão de VMs: criar, definições, dispositivos, ecrã, clonar e eliminar.
+- Painel personalizável (largura e altura dos cartões) com informações de sistema.
+- Ícones Tabler.
+### Alterado
+- Todas as confirmações por escrita pedem a palavra **Confirmo** (EN "Confirm").
+### Corrigido
+- Ordem da árvore de datasets com nomes que só diferem em maiúsculas.
+- Apagar datasets com snapshots protegidos por hold.
