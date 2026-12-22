@@ -20,6 +20,25 @@ Usa só a API JSON-RPC 2.0 sobre WebSocket (`wss://NAS/api/current`). A API REST
 > [!NOTE]
 > Esta app foi desenvolvida com a ajuda de inteligência artificial (Claude, da Anthropic). O código foi revisto e testado, mas usa-a por tua conta e risco, sobretudo nas funções que apagam dados. Não é um produto oficial da iXsystems nem do TrueNAS.
 
+## Capturas de ecrã
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-login.png" width="200" alt="Login"><br><sub>Login</sub></td>
+    <td align="center"><img src="docs/screenshots/02-painel.png" width="200" alt="Painel"><br><sub>Painel</sub></td>
+    <td align="center"><img src="docs/screenshots/03-datasets.png" width="200" alt="Datasets"><br><sub>Datasets</sub></td>
+    <td align="center"><img src="docs/screenshots/04-ficheiros.png" width="200" alt="Ficheiros"><br><sub>Ficheiros</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/05-apps.png" width="200" alt="Apps"><br><sub>Apps</sub></td>
+    <td align="center"><img src="docs/screenshots/06-vms.png" width="200" alt="VMs"><br><sub>VMs</sub></td>
+    <td align="center"><img src="docs/screenshots/07-sistema.png" width="200" alt="Sistema"><br><sub>Sistema</sub></td>
+    <td align="center"><img src="docs/screenshots/08-historico.png" width="200" alt="Histórico de ações"><br><sub>Histórico de ações</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Capturas geradas com um NAS simulado e dados fictícios.</sub></p>
+
 ## Instalar
 1. Descarrega `TrueManager-v1.13.apk` em [Releases](https://github.com/ToshGate/TrueManager/releases) (Android 11 ou superior).
 2. Abre-o e autoriza "Instalar apps desconhecidas" para o gestor de ficheiros/navegador.

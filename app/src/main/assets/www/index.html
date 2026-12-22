@@ -1961,7 +1961,7 @@ function vmRow(v) {
   return `<div class="li wrap"><div class="appicon" style="display:grid;place-items:center">${ic('vm')}</div>
     <div class="grow" style="min-width:160px"><div class="row" style="gap:8px"><b class="ell">${esc(v.name)}</b>${vmState(st)}</div>
       <div class="small muted ell">${cpus} vCPU · ${fmtBytes((v.memory || 0) * 2 ** 20, 0)}${v.autostart ? ' · arranque automático' : ''}${v.description ? ' · ' + esc(v.description) : ''}</div></div>
-    <div class="row" style="gap:6px">${busy ? '<span class="spin"></span>' : ''}${btns}</div></div>`;
+    <div class="row wrap" style="gap:6px">${busy ? '<span class="spin"></span>' : ''}${btns}</div></div>`;
 }
 function ctrRow(c) {
   const st = typeof c.status === 'string' ? c.status : c.status?.state;

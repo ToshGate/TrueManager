@@ -2,6 +2,10 @@
 
 Todas as alterações relevantes da TrueManager.
 
+## [Por lançar]
+### Corrigido
+- Os botões das VMs ligadas passam para a linha seguinte em vez de saírem do ecrã nos telemóveis mais estreitos.
+
 ## [1.13] - 2026-12-20
 ### Adicionado
 - **Explorador de ficheiros** (Dados → Ficheiros): navegar em `/mnt/<pool>`, pesquisar, ver detalhes, ver texto e imagens, descarregar, enviar, criar pastas, mudar o dono, e apagar, mudar o nome, mover e copiar através de uma tarefa agendada temporária como root.
