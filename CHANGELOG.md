@@ -2,8 +2,9 @@
 
 Todas as alterações relevantes da TrueManager.
 
-## [Por lançar]
+## [1.14] - 2026-12-23
 ### Corrigido
+- Eliminar dataset: a janela abre logo, com "A verificar snapshots protegidos e o que usa…", em vez de o ecrã ficar vazio uns segundos até aparecer a confirmação. As duas verificações correm em paralelo (mais rápido) e é possível cancelar durante a espera.
 - Os botões das VMs ligadas passam para a linha seguinte em vez de saírem do ecrã nos telemóveis mais estreitos.
 
 ## [1.13] - 2026-12-20

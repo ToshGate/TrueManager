@@ -314,7 +314,7 @@ const Native = (() => {
   return { post, req, NativeSocket };
 })();
 
-const APP_VERSION = '1.13';
+const APP_VERSION = '1.14';
 // ---------- registo de diagnóstico (escrito pela app Android; nunca registar segredos nem conteúdo dos pedidos) ----------
 const AppLog = (() => {
   const recent = new Map();
@@ -648,6 +648,7 @@ I18N.en.exact = {
   'Todos os cartões estão escondidos.': 'All cards are hidden.',
   'Largura': 'Width',
   'A verificar as pastas da app…': 'Checking the app folders…',
+  'A verificar snapshots protegidos e o que usa': 'Checking protected snapshots and what uses',
   'Os dados apagados não se recuperam (incluindo os snapshots dos datasets). Para confirmar, escreve o nome da app:': 'Deleted data cannot be recovered (including dataset snapshots). To confirm, type the app name:',
   'Apagar o dataset': 'Delete the dataset',
   'O dataset': 'The dataset',
@@ -743,7 +744,7 @@ I18N.en.exact = {
   'Tarefa temporária esquecida removida': 'Leftover temporary task removed',
   'Reiniciar o NAS': 'Restart the NAS',
   'Desligar o NAS': 'Shut down the NAS',
-  'Apagar pasta': 'Delete folder', 'Apagar ficheiro': 'Delete file', 'Mudar o dono': 'Change owner',
+  'Apagar pasta': 'Delete folder', 'Apagar ficheiro': 'Delete file',
   'Com erro': 'With errors', 'Pesquisar nesta pasta': 'Search this folder', 'Pesquisar': 'Search',
   'Idioma / Language': 'Language / Idioma', '🌐 Idioma / Language': '🌐 Language / Idioma', 'Os textos que vêm do TrueNAS (alertas, changelogs, registos) aparecem na língua do próprio NAS.': 'Texts coming from TrueNAS (alerts, changelogs, logs) are shown in the NAS language.',
   'agora mesmo': 'just now', 'Sem resposta': 'No response', 'A iniciar…': 'Starting…', 'A iniciar': 'Starting',
@@ -1789,12 +1790,18 @@ function heldHtml(held) {
   return `<div class="banner warn small" style="margin-top:10px"><div><b>${held.length} snapshot(s) protegido(s)</b> (hold: <span class="mono" data-raw>${esc(tags.join(', '))}</span>). <span>Normalmente são cópias de segurança de outra ferramenta, como o HexOS. Para apagar o dataset, a proteção é retirada e estes snapshots também são apagados.</span></div></div>`;
 }
 async function dsDelete(id) {
-  let att = '', held = [];
-  try { held = await heldSnapshots(id); } catch {}
-  try {
-    const a = await rpc.call('pool.dataset.attachments', [id]);
+  let att = '';
+  // Abre logo a janela: as verificações (snapshots com hold e o que usa o dataset) podem demorar uns segundos.
+  let cancelled = false, ready = false;
+  const closeWait = modal(`<h2>Eliminar dataset</h2><div class="row muted" style="align-items:flex-start"><span class="spin"></span><span>A verificar snapshots protegidos e o que usa <span class="mono" data-raw style="overflow-wrap:anywhere">${esc(id)}</span>…</span></div>
+    <div class="actions"><button class="btn" data-close>Cancelar</button></div>`, null, () => { if (!ready) cancelled = true; });
+  const [held, a] = await Promise.all([heldSnapshots(id).catch(() => []), rpc.call('pool.dataset.attachments', [id]).catch(() => null)]);
+  ready = true;
+  if (cancelled) return;
+  closeWait();
+  {
     if (a?.length) att = `<div class="banner warn small" style="margin-top:10px"><div><b>Em uso por:</b><br>${a.map(x => `${esc(x.type || x.service)}: ${esc((x.attachments || []).join(', '))}`).join('<br>')}</div></div>`;
-  } catch {}
+  }
   const ok = await confirmBox({ title: 'Eliminar dataset', danger: true, ok: 'Eliminar', typeToConfirm: id,
     body: `<p style="margin-bottom:4px">Isto elimina o dataset:</p><span class="pathbox">${esc(id)}</span><p style="margin-top:6px">e todos os datasets filhos e snapshots. <b>Não é reversível.</b></p>${att}${heldHtml(held)}` });
   if (!ok) return;

@@ -6,7 +6,7 @@
 
 <p align="center">
   <img alt="Android 11+" src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white">
-  <img alt="Versão" src="https://img.shields.io/badge/versão-1.13-blue">
+  <img alt="Versão" src="https://img.shields.io/badge/versão-1.14-blue">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white">
   <img alt="TrueNAS SCALE" src="https://img.shields.io/badge/TrueNAS%20SCALE-25.04%20%7C%2025.10%20%7C%2027-0095D5?logo=truenas&logoColor=white">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licença-MIT-green">
@@ -40,7 +40,7 @@ Usa só a API JSON-RPC 2.0 sobre WebSocket (`wss://NAS/api/current`). A API REST
 <p align="center"><sub>Capturas geradas com um NAS simulado e dados fictícios.</sub></p>
 
 ## Instalar
-1. Descarrega `TrueManager-v1.13.apk` em [Releases](https://github.com/ToshGate/TrueManager/releases) (Android 11 ou superior).
+1. Descarrega `TrueManager-v1.14.apk` em [Releases](https://github.com/ToshGate/TrueManager/releases) (Android 11 ou superior).
 2. Abre-o e autoriza "Instalar apps desconhecidas" para o gestor de ficheiros/navegador.
 3. Abre a **TrueManager**, escreve o IP do NAS e entra.
 

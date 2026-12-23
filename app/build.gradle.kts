@@ -18,8 +18,8 @@ android {
         applicationId = "pt.truemanager.app"
         minSdk = 30          // Android 11+
         targetSdk = 35
-        versionCode = 14
-        versionName = "1.13"
+        versionCode = 15
+        versionName = "1.14"
     }
 
     signingConfigs {
