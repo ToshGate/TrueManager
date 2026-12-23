@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes da TrueManager.
 
+## [1.16] - 2026-12-23
+### Adicionado
+- **Snapshots no TrueNAS 25.04 e 25.10**: o separador Dados → Snapshots e a ação "Snapshots" de cada dataset, até aqui só na 27, passam a existir também na 25.x (listar, criar, clonar, reverter e eliminar), através de `pool.snapshot.*`. Criar e clonar ficam também no histórico de ações.
+### Corrigido
+- Ficheiros: abrir `.zfs/snapshot` na 25.x dava "[EFAULT] … ZFS attributes are not supported". A app passou a pedir ao TrueNAS só os campos que usa, o que também torna as pastas grandes mais rápidas.
+- Mensagens de erro com caminhos longos passam a partir a linha em vez de saírem da caixa.
+
 ## [1.15] - 2026-12-23
 ### Alterado
 - Eliminar dataset: a janela de espera diz o que está a verificar em cada momento: primeiro "A verificar snapshots protegidos…" e depois "A verificar dependências de «dataset»…". As duas verificações voltam a correr uma a seguir à outra, para que as duas mensagens apareçam sempre.
