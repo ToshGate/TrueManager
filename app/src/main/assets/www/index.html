@@ -314,7 +314,7 @@ const Native = (() => {
   return { post, req, NativeSocket };
 })();
 
-const APP_VERSION = '1.14';
+const APP_VERSION = '1.15';
 // ---------- registo de diagnóstico (escrito pela app Android; nunca registar segredos nem conteúdo dos pedidos) ----------
 const AppLog = (() => {
   const recent = new Map();
@@ -648,7 +648,8 @@ I18N.en.exact = {
   'Todos os cartões estão escondidos.': 'All cards are hidden.',
   'Largura': 'Width',
   'A verificar as pastas da app…': 'Checking the app folders…',
-  'A verificar snapshots protegidos e o que usa': 'Checking protected snapshots and what uses',
+  'A verificar snapshots protegidos…': 'Checking protected snapshots…',
+  'A verificar dependências de': 'Checking dependencies of',
   'Os dados apagados não se recuperam (incluindo os snapshots dos datasets). Para confirmar, escreve o nome da app:': 'Deleted data cannot be recovered (including dataset snapshots). To confirm, type the app name:',
   'Apagar o dataset': 'Delete the dataset',
   'O dataset': 'The dataset',
@@ -1791,11 +1792,15 @@ function heldHtml(held) {
 }
 async function dsDelete(id) {
   let att = '';
-  // Abre logo a janela: as verificações (snapshots com hold e o que usa o dataset) podem demorar uns segundos.
+  // Abre logo a janela e diz o que está a verificar, uma coisa de cada vez: primeiro os snapshots protegidos (hold), depois as dependências.
   let cancelled = false, ready = false;
-  const closeWait = modal(`<h2>Eliminar dataset</h2><div class="row muted" style="align-items:flex-start"><span class="spin"></span><span>A verificar snapshots protegidos e o que usa <span class="mono" data-raw style="overflow-wrap:anywhere">${esc(id)}</span>…</span></div>
+  const closeWait = modal(`<h2>Eliminar dataset</h2><div class="row muted" style="align-items:flex-start"><span class="spin"></span><span id="dsw-t"><span>A verificar snapshots protegidos…</span></span></div>
     <div class="actions"><button class="btn" data-close>Cancelar</button></div>`, null, () => { if (!ready) cancelled = true; });
-  const [held, a] = await Promise.all([heldSnapshots(id).catch(() => []), rpc.call('pool.dataset.attachments', [id]).catch(() => null)]);
+  const held = await heldSnapshots(id).catch(() => []);
+  if (cancelled) return;
+  const wt = document.getElementById('dsw-t');
+  if (wt) wt.innerHTML = `<span>A verificar dependências de</span> «<span class="mono" data-raw style="overflow-wrap:anywhere">${esc(id)}</span>»…`;
+  const a = await rpc.call('pool.dataset.attachments', [id]).catch(() => null);
   ready = true;
   if (cancelled) return;
   closeWait();

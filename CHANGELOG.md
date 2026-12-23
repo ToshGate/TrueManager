@@ -2,6 +2,10 @@
 
 Todas as alterações relevantes da TrueManager.
 
+## [1.15] - 2026-12-23
+### Alterado
+- Eliminar dataset: a janela de espera diz o que está a verificar em cada momento: primeiro "A verificar snapshots protegidos…" e depois "A verificar dependências de «dataset»…". As duas verificações voltam a correr uma a seguir à outra, para que as duas mensagens apareçam sempre.
+
 ## [1.14] - 2026-12-23
 ### Corrigido
 - Eliminar dataset: a janela abre logo, com "A verificar snapshots protegidos e o que usa…", em vez de o ecrã ficar vazio uns segundos até aparecer a confirmação. As duas verificações correm em paralelo (mais rápido) e é possível cancelar durante a espera.
