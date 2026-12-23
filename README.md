@@ -6,7 +6,7 @@
 
 <p align="center">
   <img alt="Android 11+" src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white">
-  <img alt="Versão" src="https://img.shields.io/badge/versão-1.16-blue">
+  <img alt="Versão" src="https://img.shields.io/badge/versão-1.17-blue">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white">
   <img alt="TrueNAS SCALE" src="https://img.shields.io/badge/TrueNAS%20SCALE-25.04%20%7C%2025.10%20%7C%2027-0095D5?logo=truenas&logoColor=white">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licença-MIT-green">
@@ -40,7 +40,7 @@ Usa só a API JSON-RPC 2.0 sobre WebSocket (`wss://NAS/api/current`). A API REST
 <p align="center"><sub>Capturas geradas com um NAS simulado e dados fictícios.</sub></p>
 
 ## Instalar
-1. Descarrega `TrueManager-v1.16.apk` em [Releases](https://github.com/ToshGate/TrueManager/releases) (Android 11 ou superior).
+1. Descarrega `TrueManager-v1.17.apk` em [Releases](https://github.com/ToshGate/TrueManager/releases) (Android 11 ou superior).
 2. Abre-o e autoriza "Instalar apps desconhecidas" para o gestor de ficheiros/navegador.
 3. Abre a **TrueManager**, escreve o IP do NAS e entra.
 
@@ -68,7 +68,7 @@ Para acrescentar outra língua: em `index.html`, cria `I18N.<código>` com `exac
 - **Sino de alertas** no topo de todos os ecrãs, com contador (vermelho se houver críticos). Abre um painel com os alertas (dispensar, dispensar todos, repor) e as definições de notificações.
 - **Apps**: filtros Todas / Com updates / A correr / Paradas e, em Todas e Com updates, menu "Ordenar por" (Nome / Ligadas primeiro / Desligadas primeiro) (tudo memorizado); iniciar, parar, reiniciar, atualizar (com changelog e snapshot dos host paths ativo por omissão), atualizar todas, abrir portal.
 - **Registos das apps**: botão "Registos" nas apps a correr, a arrancar ou falhadas. Em direto, com escolha do contentor, últimas 200/1000 linhas, "Seguir" e "Copiar". A transmissão para ao fechar a janela.
-- **Snapshots** (25.04, 25.10 e 27): sub-separador em Dados e ação "Snapshots" em cada dataset. Listar (com filtro e opção de incluir filhos), criar, clonar para um dataset novo (para recuperar ficheiros sem mexer no original), reverter (avisa quantos snapshots mais recentes serão eliminados e o que está a usar o dataset) e eliminar. A app usa `pool.snapshot.*` na 25.x e `zfs.resource.snapshot.*` na 27.
+- **Snapshots** (25.04, 25.10 e 27): sub-separador em Dados e ação "Snapshots" em cada dataset. Listar (com filtro e opção de incluir filhos), criar, clonar para um dataset novo (para recuperar ficheiros sem mexer no original), reverter (avisa quantos snapshots mais recentes serão eliminados e o que está a usar o dataset) e eliminar. A app usa `pool.snapshot.*` na 25.x e `zfs.resource.snapshot.*` na 27. Mostra o espaço que os snapshots ocupam no total (`usedbysnapshots`, o que se liberta apagando todos), com a divisão por dataset quando se incluem os filhos, e o peso de cada snapshot (o que se liberta apagando só esse). Ao fazer scroll, o total fica numa barra fixa no topo. Na lista de Datasets, os que têm snapshots mostram o espaço que estes ocupam.
 - **VMs** e containers LXC: ligar, desligar, reiniciar, suspender, forçar.
 - **Sistema**: serviços, alertas, reiniciar/desligar, **verificar e instalar atualizações** do TrueNAS com progresso.
 - **Notificações** (sino → Notificações): alertas críticos (ou também avisos) do TrueNAS no telemóvel, verificados em segundo plano a cada 15 min a 6 h, opcionalmente só em Wi-Fi, e aviso opcional de "NAS inacessível". Tocar na notificação abre o painel de alertas. Um alerta que desaparece remove a notificação.

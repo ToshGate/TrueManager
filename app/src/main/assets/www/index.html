@@ -158,6 +158,14 @@ details.dism summary{cursor:pointer;color:var(--muted);font-size:13px;padding:10
 .ae-dict{border:1px solid var(--line);border-radius:10px;padding:8px 10px 2px;margin:0 0 12px;min-width:0} .ae-dict>legend{font-size:12.5px;color:var(--muted);padding:0 4px}
 .ae-item{border-top:1px dashed var(--line);padding-top:10px;margin-bottom:8px} .ae-sub{border-left:2px solid var(--line);padding-left:10px;margin:0 0 12px}
 .ae-help{margin-top:4px;white-space:pre-line} .ae-f{margin:0 0 12px}
+.snapsp{margin-bottom:10px;padding:12px 14px} .snapsp-v{font-size:22px;font-weight:600;margin:2px 0 6px} .snapsp .bar{margin:2px 0 6px}
+.snapsp-per{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:3px}
+.snap-sz{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.snapchip{display:inline-flex;align-items:center;gap:3px;white-space:nowrap} .snapchip .i{width:13px;height:13px}
+.snap-stick{position:sticky;top:0;height:0;z-index:6}
+.snap-stick-b{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;width:100%;padding:9px 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);font:inherit;text-align:left;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .15s,transform .15s}
+.snap-stick.on .snap-stick-b{opacity:1;pointer-events:auto;transform:none}
+.snap-stick-b::before{content:'';position:absolute;left:-16px;right:-16px;bottom:calc(100% + 1px);height:24px;background:var(--bg)} .snap-stick-b .i{width:15px;height:15px;vertical-align:-3px}
 .ae-err{background:rgba(229,72,77,.1);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ae-foot{position:sticky;bottom:-20px;background:var(--panel);margin:0 -20px -20px;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
 .modal{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
@@ -314,7 +322,7 @@ const Native = (() => {
   return { post, req, NativeSocket };
 })();
 
-const APP_VERSION = '1.16';
+const APP_VERSION = '1.17';
 // ---------- registo de diagnóstico (escrito pela app Android; nunca registar segredos nem conteúdo dos pedidos) ----------
 const AppLog = (() => {
   const recent = new Map();
@@ -649,6 +657,10 @@ I18N.en.exact = {
   'Largura': 'Width',
   'A verificar as pastas da app…': 'Checking the app folders…',
   'A verificar snapshots protegidos…': 'Checking protected snapshots…',
+  'Espaço ocupado pelos snapshots': 'Space used by snapshots',
+  'Liberta-se se apagares todos.': 'Freed if you delete them all.',
+  'O valor ao lado de cada snapshot é o que se liberta se o apagares só a ele.': 'The value next to each snapshot is what deleting only that one frees.',
+  'ocupam': 'use',
   'A verificar dependências de': 'Checking dependencies of',
   'Os dados apagados não se recuperam (incluindo os snapshots dos datasets). Para confirmar, escreve o nome da app:': 'Deleted data cannot be recovered (including dataset snapshots). To confirm, type the app name:',
   'Apagar o dataset': 'Delete the dataset',
@@ -751,6 +763,7 @@ I18N.en.exact = {
   'agora mesmo': 'just now', 'Sem resposta': 'No response', 'A iniciar…': 'Starting…', 'A iniciar': 'Starting',
 };
 I18N.en.patterns = [
+  [/^(<?\d+)% do espaço usado pelo dataset$/, (m, a) => `${a}% of the space used by the dataset`],
   [/^Limpar agora \((\d+)\)$/, (m, a) => `Clean now (${a})`],
   [/^(\d+) snapshot\(s\) de segurança:$/, (m, a) => `${a} safety snapshot(s):`],
   [/^todos os dias às 03:17, apaga os com mais de (\d+) dias$/, (m, a) => `every day at 03:17, deletes those older than ${a} days`],
@@ -1700,7 +1713,7 @@ function dsRow(d, nKids = 0, flat = false) {
       <div class="ds-name">${tw}<span class="ds-hit" ${nKids ? `data-act="ds-toggle" data-id="${esc(d.id)}"` : ''}>${ic(isRoot ? 'db' : zvol ? 'cube' : 'folder')}<b class="ell">${esc(leaf)}</b>${nKids && !open ? `<span class="kids">${nKids}</span>` : ''}</span>
         ${d.encrypted ? `<span title="${d.locked ? 'Bloqueado' : 'Encriptado'}" style="color:${d.locked ? 'var(--bad)' : 'var(--ok)'}">${ic('lock')}</span>` : ''}
         ${zvol ? '<span class="chip plain">zvol</span>' : ''}${shareTags(d.id)}</div>
-      <div class="small muted ell" style="padding-left:52px">${fmtBytes(used)} usados${zvol ? ` · ${fmtBytes(prop(d, 'volsize'))}` : ` · ${fmtBytes(avail)} livres`}${quota ? ` · quota ${fmtBytes(quota)}` : ''}${comp ? ` · ${esc(comp)}` : ''}${ratio && ratio !== '1.00x' ? ` ${esc(ratio)}` : ''}</div>
+      <div class="small muted ell" style="padding-left:52px">${fmtBytes(used)} usados${prop(d, 'usedbysnapshots') > 0 ? ` · <span class="snapchip" title="Espaço ocupado pelos snapshots">${ic('camera')}${fmtBytes(prop(d, 'usedbysnapshots'))}</span>` : ''}${zvol ? ` · ${fmtBytes(prop(d, 'volsize'))}` : ` · ${fmtBytes(avail)} livres`}${quota ? ` · quota ${fmtBytes(quota)}` : ''}${comp ? ` · ${esc(comp)}` : ''}${ratio && ratio !== '1.00x' ? ` ${esc(ratio)}` : ''}</div>
     </div>
     <button class="btn sm icon hide-m" title="Snapshots" data-act="ds-snaps" data-id="${esc(d.id)}">${ic('camera')}</button>
     ${!zvol && !isRoot ? `<button class="btn sm icon hide-m" title="Partilhar" data-act="ds-share" data-id="${esc(d.id)}">${ic('share')}</button>` : ''}
@@ -2604,7 +2617,7 @@ const SNAP = {
       : job('pool.snapshot.delete', [name, { defer: false, recursive: false }], 'Eliminar snapshot');
   },
 };
-const snapState = { ds: null, rec: false, q: '', list: null, loading: false };
+const snapState = { ds: null, rec: false, q: '', list: null, loading: false, space: null };
 async function loadSnaps() {
   if (!S.datasets) S.datasets = await settle(rpc.call('pool.dataset.query', [[], { extra: { flat: true, retrieve_children: true }, order_by: ['name'] }]), []);
   const choices = (S.datasets || []).filter(d => !isHiddenDs(d.id));
@@ -2612,12 +2625,41 @@ async function loadSnaps() {
   if (!snapState.ds) { snapState.list = []; return; }
   snapState.loading = true;
   try {
-    const r = await SNAP.query(snapState.ds, snapState.rec);
+    const [r] = await Promise.all([SNAP.query(snapState.ds, snapState.rec), loadSnapSpace()]);
     snapState.list = (r || []).sort((a, b) => (b.createtxg || 0) - (a.createtxg || 0));
   } catch (e) { snapState.list = []; toast(`Snapshots: ${e.message}`, 'bad'); }
   snapState.loading = false;
 }
 const pv = (s, k) => s?.properties?.[k]?.value ?? null;
+// Espaço dos snapshots: a propriedade 'usedbysnapshots' de cada dataset (o que se liberta apagando todos).
+// Somar o 'used' de cada snapshot fica abaixo do real, porque blocos partilhados por vários snapshots não contam em nenhum.
+async function loadSnapSpace() {
+  const ds = snapState.ds; snapState.space = null;
+  try {
+    const r = await rpc.call('pool.dataset.query', [[['id', '^', ds]], { extra: { flat: true, retrieve_children: true, properties: ['used', 'usedbysnapshots'] } }], 60000);
+    const mine = (r || []).filter(d => d.id === ds || (snapState.rec && String(d.id).startsWith(ds + '/')));
+    const self = mine.find(d => d.id === ds); if (!self || prop(self, 'usedbysnapshots') == null) return;
+    const per = mine.map(d => ({ id: d.id, bytes: Number(prop(d, 'usedbysnapshots') || 0) })).filter(x => x.bytes > 0).sort((a, b) => b.bytes - a.bytes);
+    snapState.space = { ds, total: per.reduce((a, x) => a + x.bytes, 0), used: Number(prop(self, 'used') || 0), per };
+    for (const d of mine) { const k = (S.datasets || []).find(x => x.id === d.id); if (k) { k.usedbysnapshots = d.usedbysnapshots; k.used = d.used; } }
+  } catch (e) { AppLog.d('snaps', `usedbysnapshots indisponível: ${e.message}`); }
+}
+function snapSpaceCard(n) {
+  const sp = snapState.space; if (!sp || sp.ds !== snapState.ds) return '';
+  const pct = sp.used ? Math.min(100, sp.total / sp.used * 100) : 0;
+  const pctTxt = pct > 0 && pct < 1 ? '<1' : String(Math.round(pct));
+  const kids = snapState.rec && sp.per.length > 1 ? `<div class="snapsp-per">${sp.per.slice(0, 5).map(x => `<div class="row small"><span class="grow ell mono" data-raw>${esc(x.id === sp.ds ? x.id.split('/').pop() : x.id.slice(sp.ds.length + 1))}</span><span>${fmtBytes(x.bytes)}</span></div>`).join('')}${sp.per.length > 5 ? `<div class="small muted">+ ${sp.per.length - 5}</div>` : ''}</div>` : '';
+  return `<div class="card snapsp" id="snap-space">
+      <div class="small muted">Espaço ocupado pelos snapshots</div>
+      <div class="snapsp-v">${fmtBytes(sp.total)}</div>
+      <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="small muted"><span>${pctTxt}% do espaço usado pelo dataset</span> (${fmtBytes(sp.used)}). <span>Liberta-se se apagares todos.</span></div>
+      ${kids}
+      <div class="small muted" style="margin-top:6px">O valor ao lado de cada snapshot é o que se liberta se o apagares só a ele.</div>
+    </div>
+    <div class="snap-stick"><button type="button" id="snap-stick-b" class="snap-stick-b" data-act="snap-top" aria-label="Voltar ao resumo" tabindex="-1">
+      <span class="small muted">${n} snapshot${n === 1 ? '' : 's'}</span><span class="grow"></span><span class="small">${ic('camera')} <span>ocupam</span> <b>${fmtBytes(sp.total)}</b></span>${ic('up')}</button></div>`;
+}
 function viewSnaps() {
   const choices = (S.datasets || []).filter(d => !isHiddenDs(d.id));
   const segCmp = (a, b) => { const x = a.id.split('/'), y = b.id.split('/'); for (let i = 0; i < Math.min(x.length, y.length); i++) { const c = x[i].localeCompare(y[i], 'pt', { numeric: true, sensitivity: 'base' }) || x[i].localeCompare(y[i], 'pt', { numeric: true, caseFirst: 'upper' }) || (x[i] < y[i] ? -1 : x[i] > y[i] ? 1 : 0); if (c) return c; } return x.length - y.length; };
@@ -2627,8 +2669,9 @@ function viewSnaps() {
   const latest = {}; for (const s of snapState.list || []) if (!latest[s.dataset] || s.createtxg > latest[s.dataset]) latest[s.dataset] = s.createtxg;
   const row = s => {
     const created = pv(s, 'creation'), used = pv(s, 'used');
-    return `<div class="li"><div class="grow"><b class="ell" style="display:block">${esc(s.snapshot_name)}</b>
-      <div class="small muted ell">${snapState.rec && s.dataset !== snapState.ds ? esc(s.dataset.slice(snapState.ds.length + 1)) + ' · ' : ''}${created != null ? esc(fmtWhen(created)) : ''}${used != null ? ' · ' + fmtBytes(used) : ''}${s.createtxg === latest[s.dataset] ? ' · <span style="color:var(--ok)">mais recente</span>' : ''}</div></div>
+    return `<div class="li"><div class="grow" style="min-width:0"><b class="ell" style="display:block">${esc(s.snapshot_name)}</b>
+      <div class="small muted ell">${snapState.rec && s.dataset !== snapState.ds ? esc(s.dataset.slice(snapState.ds.length + 1)) + ' · ' : ''}${created != null ? esc(fmtWhen(created)) : ''}${s.createtxg === latest[s.dataset] ? ' · <span style="color:var(--ok)">mais recente</span>' : ''}</div></div>
+      ${used != null ? `<span class="snap-sz" title="Liberta-se se apagares só este snapshot">${fmtBytes(used)}</span>` : ''}
       <button class="btn sm icon" title="Ações" data-act="snap-menu" data-id="${esc(s.name)}" style="font-weight:700;letter-spacing:1px">⋯</button></div>`;
   };
   return `<div class="toolbar"><button class="btn primary" data-act="snap-new">${ic('plus')} Criar snapshot</button></div>
@@ -2637,6 +2680,7 @@ function viewSnaps() {
       <label class="check" style="margin:0"><input type="checkbox" id="snap-rec" ${snapState.rec ? 'checked' : ''}><span class="small">Incluir filhos</span></label>
     </div>
     <input type="search" id="snap-q" placeholder="Filtrar snapshots…" value="${esc(snapState.q)}" style="margin-bottom:10px">
+    ${snapState.list == null || snapState.loading ? '' : snapSpaceCard((snapState.list || []).length)}
     <div class="card" style="padding:6px 14px">${snapState.list == null || snapState.loading ? skel(3)
       : list.length ? `<div class="small muted" style="padding:8px 0 2px">${list.length} snapshot${list.length > 1 ? 's' : ''}</div><div class="list">${list.slice(0, 300).map(row).join('')}</div>${list.length > 300 ? '<div class="small muted" style="padding:8px 0">A mostrar os 300 mais recentes. Usa o filtro.</div>' : ''}`
       : `<div class="empty">${q ? 'Nenhum snapshot corresponde ao filtro.' : 'Este dataset não tem snapshots.'}</div>`}</div>`;
@@ -2647,7 +2691,23 @@ function bindSnaps() {
   ds.onchange = async () => { snapState.ds = ds.value; snapState.list = null; renderView(); await loadSnaps(); renderView(); };
   $('#snap-rec').onchange = async e => { snapState.rec = e.target.checked; snapState.list = null; renderView(); await loadSnaps(); renderView(); };
   $('#snap-q').oninput = e => { snapState.q = e.target.value; const pos = e.target.selectionStart; renderView(); const n = $('#snap-q'); n.focus(); n.setSelectionRange(pos, pos); };
+  bindSnapStick();
 }
+// Ao fazer scroll, quando o cartão de espaço sai do ecrã, aparece uma barra compacta fixa por cima da lista (sem empurrar nada).
+let snapObs = null;
+function snapScroller(el) { const m = el.closest('main'); return m && /(auto|scroll)/.test(getComputedStyle(m).overflowY) && m.scrollHeight > m.clientHeight ? m : null; }
+function bindSnapStick() {
+  snapObs?.disconnect(); snapObs = null;
+  const card = $('#snap-space'), st = document.querySelector('.snap-stick'), b = $('#snap-stick-b');
+  if (!card || !st || !b || !('IntersectionObserver' in window)) return;
+  snapObs = new IntersectionObserver(([e]) => {
+    const top = e.rootBounds ? e.rootBounds.top : 0;
+    const on = !e.isIntersecting && e.boundingClientRect.bottom <= top + 1;
+    st.classList.toggle('on', on); b.tabIndex = on ? 0 : -1;
+  }, { root: snapScroller(card), threshold: 0 });
+  snapObs.observe(card);
+}
+function snapTop() { const card = $('#snap-space'); const sc = card && snapScroller(card); (sc || window).scrollTo({ top: 0, behavior: 'smooth' }); }
 function snapNew(dsId) {
   const ds = dsId || snapState.ds; if (!ds) return;
   const now = new Date(), pad = n => String(n).padStart(2, '0');
@@ -4160,6 +4220,7 @@ document.addEventListener('click', async e => {
     case 'app-del': openAppDelete(d.n); break;
     case 'snap-new': snapNew(); break;
     case 'snap-menu': snapMenu(d.id); break;
+    case 'snap-top': snapTop(); break;
     case 'ds-toggle': S.dsOpen.has(d.id) ? S.dsOpen.delete(d.id) : S.dsOpen.add(d.id); renderView(); break;
     case 'ds-expand-all': (S.datasets || []).forEach(x => S.dsOpen.add(x.id)); renderView(); break;
     case 'ds-collapse-all': S.dsOpen.clear(); renderView(); break;

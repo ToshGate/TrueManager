@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes da TrueManager.
 
+## [1.17] - 2026-12-23
+### Adicionado
+- **Espaço dos snapshots.** No separador Snapshots, um cartão mostra quanto ocupam no total (o que se liberta apagando todos) e a percentagem do dataset; com "Incluir filhos", também a divisão por dataset. Ao fazer scroll, o total passa para uma barra fixa no topo; tocar nela volta ao início.
+- Na lista de Datasets, os que têm snapshots mostram o espaço que estes ocupam.
+### Alterado
+- O peso de cada snapshot (o que se liberta apagando só esse) passa a aparecer em destaque, à direita.
+
 ## [1.16] - 2026-12-23
 ### Adicionado
 - **Snapshots no TrueNAS 25.04 e 25.10**: o separador Dados → Snapshots e a ação "Snapshots" de cada dataset, até aqui só na 27, passam a existir também na 25.x (listar, criar, clonar, reverter e eliminar), através de `pool.snapshot.*`. Criar e clonar ficam também no histórico de ações.
